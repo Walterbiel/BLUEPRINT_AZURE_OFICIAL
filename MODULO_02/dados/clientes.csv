@@ -1,0 +1,31 @@
+id_cliente,nome,email,cidade,estado,regiao,segmento,dt_cadastro
+1001,João Silva,joao.silva@email.com,Porto Alegre,RS,Sul,Pessoa Física,2023-06-15
+1002,Maria Santos,maria.santos@techcorp.com.br,São Paulo,SP,Sudeste,Corporativo,2023-07-01
+1003,Carlos Lima,carlos.lima@email.com,Manaus,AM,Norte,Pessoa Física,2023-05-20
+1004,Ana Oliveira,ana.oliveira@startup.io,Recife,PE,Nordeste,Corporativo,2023-08-10
+1005,Pedro Ferreira,pedro.f@email.com,Curitiba,PR,Sul,Pessoa Física,2023-04-25
+1006,Juliana Costa,juliana@empresa.com.br,Belo Horizonte,MG,Sudeste,Corporativo,2023-09-05
+1007,Rafael Almeida,rafael.almeida@email.com,Fortaleza,CE,Nordeste,Pessoa Física,2023-03-18
+1008,Fernanda Rocha,fernanda@techfirm.com,Brasília,DF,Centro-Oeste,Corporativo,2023-10-02
+1009,Lucas Martins,lucas.m@email.com,Florianópolis,SC,Sul,Pessoa Física,2023-07-22
+1010,Patrícia Souza,patricia.s@empresa.net,Campinas,SP,Sudeste,Corporativo,2023-11-15
+1011,Bruno Nascimento,b.nascimento@email.com,Salvador,BA,Nordeste,Pessoa Física,2023-02-28
+1012,Camila Torres,camila.torres@corp.com,Goiânia,GO,Centro-Oeste,Corporativo,2023-12-01
+1013,Diego Carvalho,diego.c@email.com,Belém,PA,Norte,Pessoa Física,2023-01-30
+1014,Larissa Mendes,larissa@saas.io,Porto Alegre,RS,Sul,Corporativo,2023-06-08
+1015,Thiago Barbosa,thiago.b@email.com,São Paulo,SP,Sudeste,Pessoa Física,2023-08-20
+1016,Amanda Gomes,amanda.gomes@tech.com,Natal,RN,Nordeste,Corporativo,2023-09-18
+1017,Marcos Vieira,marcos.v@email.com,Curitiba,PR,Sul,Pessoa Física,2023-05-05
+1018,Natália Ribeiro,natalia.r@startup.com,Rio de Janeiro,RJ,Sudeste,Corporativo,2023-10-25
+1019,Eduardo Pinto,edu.pinto@email.com,Campo Grande,MS,Centro-Oeste,Pessoa Física,2023-03-12
+1020,Beatriz Correia,beatriz.c@bigco.com,São Paulo,SP,Sudeste,Corporativo,2023-11-08
+1021,Rodrigo Nunes,rodrigo.n@email.com,Recife,PE,Nordeste,Pessoa Física,2023-07-14
+1022,Isabela Castro,isabela.c@tech.net,Porto Alegre,RS,Sul,Corporativo,2023-12-20
+1023,Felipe Araujo,felipe.a@email.com,João Pessoa,PB,Nordeste,Pessoa Física,2023-04-03
+1024,Vanessa Moura,vanessa@empresa.org,Brasília,DF,Centro-Oeste,Corporativo,2023-08-30
+1025,Gabriel Tavares,gabriel.t@email.com,Manaus,AM,Norte,Pessoa Física,2023-06-25
+1026,Renata Farias,renata.f@corp.br,Belo Horizonte,MG,Sudeste,Corporativo,2023-01-18
+1027,Leandro Pereira,leandro.p@email.com,Florianópolis,SC,Sul,Pessoa Física,2023-09-09
+1028,Priscila Duarte,priscila@startup.tech,Fortaleza,CE,Nordeste,Corporativo,2023-10-15
+1029,Henrique Lopes,henrique.l@email.com,Goiânia,GO,Centro-Oeste,Pessoa Física,2023-02-07
+1030,Mônica Freitas,monica.f@company.com,São Paulo,SP,Sudeste,Corporativo,2023-11-30

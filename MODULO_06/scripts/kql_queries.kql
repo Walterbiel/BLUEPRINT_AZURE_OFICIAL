@@ -1,0 +1,116 @@
+// ============================================================
+// Módulo 06 — Azure Data Explorer e IoT Hub
+// Consultas KQL para análise de telemetria
+// Executar em: ADX Web UI → banco "telemetria" → tabela "sensores"
+// ============================================================
+
+// ─── CONSULTAS BÁSICAS ───────────────────────────────────────
+
+// 1. Verificar se dados estão chegando
+sensores
+| count
+
+// 2. Últimas 20 leituras
+sensores
+| order by EventTime desc
+| take 20
+
+// 3. Contagem por dispositivo
+sensores
+| summarize total = count() by DeviceId
+| order by total desc
+
+// ─── ANÁLISE TEMPORAL ────────────────────────────────────────
+
+// 4. Temperatura média por minuto (últimos 30 min)
+sensores
+| where EventTime > ago(30m)
+| summarize avg_temp = avg(Temperatura), max_temp = max(Temperatura)
+    by bin(EventTime, 1m), DeviceId
+| order by EventTime asc
+
+// 5. Gráfico de linha — temperatura ao longo do tempo
+sensores
+| where EventTime > ago(1h)
+| summarize avg(Temperatura) by bin(EventTime, 1m), DeviceId
+| render timechart
+
+// 6. Heatmap: temperatura por hora do dia e dia da semana
+sensores
+| where EventTime > ago(7d)
+| extend hora = hourofday(EventTime), dia = dayofweek(EventTime)
+| summarize avg_temp = avg(Temperatura) by hora, dia
+| order by dia, hora
+
+// ─── DETECÇÃO DE ANOMALIAS ───────────────────────────────────
+
+// 7. Alertas de temperatura alta
+sensores
+| where Status == "alerta"
+| where EventTime > ago(1h)
+| project EventTime, DeviceId, Temperatura, Localizacao
+| order by Temperatura desc
+
+// 8. Anomaly detection com machine learning (série temporal)
+sensores
+| where EventTime > ago(24h) and DeviceId == "sensor-galpao-01"
+| make-series temperatura_serie = avg(Temperatura)
+    on EventTime from ago(24h) to now() step 5m
+| extend (anomalias, pontuacao, baseline) = series_decompose_anomalies(temperatura_serie)
+| mv-expand EventTime, temperatura_serie, anomalias, pontuacao
+| where anomalias != 0
+
+// 9. Eventos fora do padrão (threshold estático)
+sensores
+| where Temperatura > 30 or Temperatura < 15
+| where EventTime > ago(1h)
+| summarize count() by bin(EventTime, 5m), DeviceId, Status
+| order by EventTime desc
+
+// ─── ESTATÍSTICAS AGREGADAS ──────────────────────────────────
+
+// 10. Resumo estatístico por dispositivo
+sensores
+| where EventTime > ago(24h)
+| summarize
+    total_leituras   = count(),
+    temp_media       = avg(Temperatura),
+    temp_max         = max(Temperatura),
+    temp_min         = min(Temperatura),
+    temp_desvio_pad  = stdev(Temperatura),
+    alertas          = countif(Status == "alerta"),
+    pct_alertas      = 100.0 * countif(Status == "alerta") / count()
+  by DeviceId, Localizacao
+| order by pct_alertas desc
+
+// 11. Série temporal de média móvel (7 períodos)
+sensores
+| where EventTime > ago(2h)
+| order by EventTime asc
+| extend media_movel = series_fir(
+    pack_array(Temperatura),
+    pack_array(1.0/7, 1.0/7, 1.0/7, 1.0/7, 1.0/7, 1.0/7, 1.0/7)
+)
+
+// ─── INGESTÃO VIA DATA CONNECTION ────────────────────────────
+
+// 12. Criar tabela para ingestão do IoT Hub (executar uma vez)
+// .create table sensores (
+//     EventTime:  datetime,
+//     DeviceId:   string,
+//     Temperatura: real,
+//     Umidade:    real,
+//     Localizacao: string,
+//     Status:     string
+// )
+
+// 13. Criar mapeamento JSON para a ingestão
+// .create table sensores ingestion json mapping 'sensores_mapping'
+// '['
+//   '{ "column": "EventTime",   "path": "$.EventTime",   "datatype": "datetime" },'
+//   '{ "column": "DeviceId",    "path": "$.DeviceId",    "datatype": "string" },'
+//   '{ "column": "Temperatura", "path": "$.Temperatura", "datatype": "real" },'
+//   '{ "column": "Umidade",     "path": "$.Umidade",     "datatype": "real" },'
+//   '{ "column": "Localizacao", "path": "$.Localizacao", "datatype": "string" },'
+//   '{ "column": "Status",      "path": "$.Status",      "datatype": "string" }'
+// ']'

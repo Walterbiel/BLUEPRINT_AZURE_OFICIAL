@@ -1,0 +1,21 @@
+id_produto,nome,categoria,subcategoria,preco_base,ativo,dt_cadastro
+101,Notebook Dell Inspiron 15,Notebooks,Consumer,3499.90,1,2023-01-10
+102,Notebook Lenovo IdeaPad 3,Notebooks,Consumer,2999.90,1,2023-01-10
+103,Notebook Apple MacBook Air M2,Notebooks,Premium,9499.90,1,2023-02-15
+104,Notebook HP Pavilion 15,Notebooks,Consumer,2799.90,1,2023-01-10
+105,Mouse Logitech MX Master 3,Periféricos,Apontador,499.90,1,2023-01-15
+106,Mouse Logitech M170 Wireless,Periféricos,Apontador,89.90,1,2023-01-15
+107,Teclado Mecânico Redragon Kumara,Periféricos,Teclado,349.90,1,2023-03-01
+108,Teclado Apple Magic Keyboard,Periféricos,Teclado,899.90,1,2023-03-01
+109,Monitor Dell 27" 4K,Monitores,UHD,2199.00,1,2023-01-20
+110,Monitor LG 24" Full HD,Monitores,Full HD,999.00,1,2023-01-20
+111,Monitor Samsung 32" Curvo,Monitores,Full HD,1499.00,1,2023-04-05
+112,Headset HyperX Cloud II,Headsets,Gaming,499.90,1,2023-02-01
+113,Headset Sony WH-1000XM5,Headsets,Premium,1699.90,1,2023-02-01
+114,Headset Jabra Evolve2 55,Headsets,Corporativo,2199.90,1,2023-05-10
+115,Webcam Logitech C920,Periféricos,Câmera,599.90,1,2023-02-20
+116,SSD Samsung 1TB NVMe,Armazenamento,NVMe,599.90,1,2023-03-15
+117,SSD Kingston 500GB SATA,Armazenamento,SATA,249.90,1,2023-03-15
+118,Memória RAM Kingston 16GB DDR4,Componentes,Memória,299.90,1,2023-04-01
+119,Cabo USB-C 2m Anker,Acessórios,Cabo,89.90,1,2023-01-05
+120,Hub USB-C 7 em 1 Anker,Acessórios,Hub,299.90,0,2023-01-05
